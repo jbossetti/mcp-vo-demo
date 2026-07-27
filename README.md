@@ -74,6 +74,28 @@ Ejemplo final:
 https://tu-dominio.example/mcp
 ```
 
+## Deploy en Render
+
+El repo incluye `render.yaml` (Blueprint) y `Dockerfile`, así que el deploy es directo:
+
+1. Pusheá el repo a GitHub.
+2. En [dashboard.render.com](https://dashboard.render.com): **New + → Blueprint**.
+3. Conectá el repo `mcp-vo-demo` y elegí la rama a deployar.
+4. Render lee `render.yaml`, crea el servicio `vo-viajes-mcp-app` (Docker, plan free) y buildea la imagen.
+5. Al terminar, el servicio queda en `https://vo-viajes-mcp-app.onrender.com` (o con sufijo si el nombre está tomado).
+
+Verificación rápida:
+
+```text
+https://<tu-servicio>.onrender.com/          ← health check JSON
+https://<tu-servicio>.onrender.com/preview   ← UI standalone
+https://<tu-servicio>.onrender.com/mcp       ← endpoint para Claude
+```
+
+> **Plan free:** el servicio se suspende tras ~15 minutos sin tráfico y el primer request tarda ~50 segundos en despertarlo. Antes de una demo en vivo, abrí el health check para "despertar" el servicio; si no, la primera llamada del conector en Claude puede dar timeout.
+
+También funciona sin Blueprint: **New + → Web Service**, runtime **Docker**, sin comandos extra (Render inyecta `PORT` y la app lo usa automáticamente).
+
 ## Conectarlo a Claude
 
 1. Desplegá el proyecto con HTTPS.
